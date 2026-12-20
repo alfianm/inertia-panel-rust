@@ -1,0 +1,21 @@
+[package]
+name = "inertia-panel-laravel"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Admin panel resources for Laravel Rust: one trait impl per model gives its list, create, view, edit and delete pages, rendered by the Inertia Panel React pages."
+license = "MIT"
+readme = "../README.md"
+keywords = ["inertia", "admin", "laravel", "panel", "crud"]
+
+[dependencies]
+inertia-panel = { path = "../rust" }
+laravel-rust = { version = "0.1.4", default-features = false, features = ["database", "inertia"] }
+serde = "1.0.181"
+serde_json = "1"
+tracing = "0.1"
+
+[dev-dependencies]
+# The app picks the database driver; the crate's own tests need one to build.
+laravel-rust = { version = "0.1.4", default-features = false, features = ["database-sqlite", "inertia"] }
+tokio = { version = "1", features = ["macros", "rt"] }

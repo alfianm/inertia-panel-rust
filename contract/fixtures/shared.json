@@ -1,0 +1,90 @@
+{
+  "auth": {
+    "user": {
+      "email": "admin@contoh.id",
+      "id": 1,
+      "name": "Admin User"
+    }
+  },
+  "errors": {},
+  "panel": {
+    "brand": {
+      "name": "Panel"
+    },
+    "darkMode": true,
+    "navigation": [
+      {
+        "group": "Dashboards",
+        "items": [
+          {
+            "icon": "home",
+            "label": "eCommerce",
+            "url": "/admin"
+          },
+          {
+            "icon": "chart",
+            "label": "CRM",
+            "url": "/admin/crm"
+          },
+          {
+            "icon": "truck",
+            "label": "Logistics",
+            "url": "/admin/logistics"
+          },
+          {
+            "icon": "book",
+            "label": "Academy",
+            "url": "/admin/academy"
+          }
+        ]
+      },
+      {
+        "group": "Apps and pages",
+        "items": [
+          {
+            "active": true,
+            "badge": "10",
+            "icon": "users",
+            "label": "Users",
+            "url": "/admin/users"
+          },
+          {
+            "icon": "shield",
+            "label": "Roles",
+            "url": "/admin/roles"
+          },
+          {
+            "icon": "receipt",
+            "label": "Invoices",
+            "url": "/admin/invoices"
+          },
+          {
+            "icon": "settings",
+            "label": "Settings",
+            "url": "/admin/settings"
+          }
+        ]
+      }
+    ],
+    "primaryColor": "#0f766e",
+    "userMenu": [
+      {
+        "icon": "user",
+        "label": "My profile",
+        "url": "/admin/profile"
+      },
+      {
+        "icon": "settings",
+        "label": "Settings",
+        "url": "/admin/settings"
+      },
+      {
+        "color": "danger",
+        "icon": "logout",
+        "label": "Sign out",
+        "method": "post",
+        "url": "/logout"
+      }
+    ]
+  }
+}

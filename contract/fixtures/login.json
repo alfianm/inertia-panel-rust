@@ -1,0 +1,41 @@
+{
+  "component": "admin/auth/login",
+  "props": {
+    "description": "Use your admin account.",
+    "form": {
+      "action": "/admin/login",
+      "method": "post",
+      "sections": [
+        {
+          "fields": [
+            {
+              "label": "Email",
+              "name": "email",
+              "required": true,
+              "type": "email"
+            },
+            {
+              "label": "Password",
+              "name": "password",
+              "required": true,
+              "type": "password"
+            },
+            {
+              "label": "Remember me",
+              "name": "remember",
+              "type": "toggle"
+            }
+          ]
+        }
+      ],
+      "submitLabel": "Sign in"
+    },
+    "heading": "Sign in",
+    "values": {
+      "email": "",
+      "password": "",
+      "remember": false
+    }
+  },
+  "url": "/admin/login"
+}

@@ -1,0 +1,350 @@
+{
+  "component": "admin/resources/index",
+  "props": {
+    "page": {
+      "breadcrumbs": [
+        {
+          "label": "Users"
+        }
+      ],
+      "headerActions": [
+        {
+          "color": "gray",
+          "icon": "mail",
+          "label": "Invite users",
+          "modal": {
+            "description": "Each person gets an email with a link to set a password.",
+            "form": {
+              "sections": [
+                {
+                  "fields": [
+                    {
+                      "label": "Email addresses",
+                      "name": "emails",
+                      "placeholder": "name@company.com, then Enter",
+                      "required": true,
+                      "type": "tags"
+                    },
+                    {
+                      "label": "Role",
+                      "name": "role",
+                      "options": [
+                        {
+                          "description": "Everything, including billing and roles",
+                          "label": "Admin",
+                          "value": "Admin"
+                        },
+                        {
+                          "description": "Creates and edits records",
+                          "label": "Editor",
+                          "value": "Editor"
+                        },
+                        {
+                          "description": "Read-only access",
+                          "label": "Viewer",
+                          "value": "Viewer"
+                        }
+                      ],
+                      "required": true,
+                      "type": "select"
+                    }
+                  ]
+                }
+              ]
+            },
+            "heading": "Invite people",
+            "submitLabel": "Send invites"
+          },
+          "name": "invite"
+        },
+        {
+          "color": "primary",
+          "icon": "plus",
+          "label": "New user",
+          "name": "create",
+          "url": "/admin/users/create"
+        }
+      ],
+      "subtitle": "Everyone who can sign in to this panel",
+      "title": "Users"
+    },
+    "query": {
+      "direction": "desc",
+      "filters": {},
+      "page": 1,
+      "perPage": 5,
+      "search": "",
+      "sort": "joined"
+    },
+    "records": {
+      "data": [
+        {
+          "email": "maya@contoh.id",
+          "id": 3,
+          "joined": "2 Dec 2026",
+          "last_active": "Never",
+          "name": "Maya Putri",
+          "role": "Viewer",
+          "status": "Invited",
+          "verified": false
+        },
+        {
+          "email": "fitri@contoh.id",
+          "id": 9,
+          "joined": "1 Dec 2026",
+          "last_active": "Never",
+          "name": "Fitri Handayani",
+          "role": "Viewer",
+          "status": "Invited",
+          "verified": false
+        },
+        {
+          "email": "laras@contoh.id",
+          "id": 7,
+          "joined": "30 Nov 2026",
+          "last_active": "3 days ago",
+          "name": "Laras Anggraini",
+          "role": "Viewer",
+          "status": "Active",
+          "verified": true
+        },
+        {
+          "email": "sari@contoh.id",
+          "id": 5,
+          "joined": "2 Jun 2026",
+          "last_active": "Yesterday",
+          "name": "Sari Lestari",
+          "role": "Viewer",
+          "status": "Active",
+          "verified": true
+        },
+        {
+          "_tone": "danger",
+          "email": "andi@contoh.id",
+          "id": 4,
+          "joined": "15 Jan 2026",
+          "last_active": "12 Nov 2026",
+          "name": "Andi Pratama",
+          "role": "Editor",
+          "status": "Suspended",
+          "verified": false
+        }
+      ],
+      "meta": {
+        "from": 1,
+        "lastPage": 2,
+        "page": 1,
+        "perPage": 5,
+        "to": 5,
+        "total": 10
+      }
+    },
+    "resource": {
+      "label": "User",
+      "name": "users",
+      "pluralLabel": "Users",
+      "urls": {
+        "actions": "/admin/users/actions",
+        "create": "/admin/users/create",
+        "edit": "/admin/users/{id}/edit",
+        "index": "/admin/users",
+        "view": "/admin/users/{id}"
+      }
+    },
+    "table": {
+      "attention": [
+        {
+          "color": "danger",
+          "count": 1,
+          "filter": "status",
+          "label": "Suspended",
+          "value": "Suspended"
+        }
+      ],
+      "bulkActions": [
+        {
+          "download": true,
+          "icon": "download",
+          "label": "Export",
+          "name": "export",
+          "url": "/admin/users/actions/export/download"
+        },
+        {
+          "color": "danger",
+          "label": "Delete selected",
+          "modal": {
+            "description": "They lose access right away. Records they created stay.",
+            "heading": "Delete the selected users?",
+            "submitColor": "danger",
+            "submitLabel": "Delete"
+          },
+          "name": "delete",
+          "requiresConfirmation": true
+        }
+      ],
+      "columns": [
+        {
+          "avatar": true,
+          "description": "email",
+          "label": "User",
+          "name": "name",
+          "sortable": true,
+          "type": "text"
+        },
+        {
+          "colors": {
+            "Admin": "primary",
+            "Editor": "info",
+            "Viewer": "gray"
+          },
+          "label": "Role",
+          "name": "role",
+          "sortable": true,
+          "type": "badge"
+        },
+        {
+          "colors": {
+            "Active": "success",
+            "Invited": "warning",
+            "Suspended": "danger"
+          },
+          "label": "Status",
+          "name": "status",
+          "type": "badge"
+        },
+        {
+          "label": "Email verified",
+          "name": "verified",
+          "toggleable": true,
+          "type": "boolean"
+        },
+        {
+          "label": "Last active",
+          "name": "last_active",
+          "toggleable": true,
+          "type": "text"
+        },
+        {
+          "label": "Joined",
+          "name": "joined",
+          "sortable": true,
+          "toggleable": true,
+          "type": "text"
+        }
+      ],
+      "emptyState": {
+        "description": "Try another name, or clear the filters.",
+        "heading": "No users match"
+      },
+      "filters": [
+        {
+          "label": "Role",
+          "name": "role",
+          "options": [
+            {
+              "label": "Admin",
+              "value": "Admin"
+            },
+            {
+              "label": "Editor",
+              "value": "Editor"
+            },
+            {
+              "label": "Viewer",
+              "value": "Viewer"
+            }
+          ],
+          "type": "select"
+        },
+        {
+          "label": "Status",
+          "name": "status",
+          "options": [
+            {
+              "label": "Active",
+              "value": "Active"
+            },
+            {
+              "label": "Invited",
+              "value": "Invited"
+            },
+            {
+              "label": "Suspended",
+              "value": "Suspended"
+            }
+          ],
+          "type": "select"
+        }
+      ],
+      "heading": "All users",
+      "perPageOptions": [
+        5,
+        10,
+        25
+      ],
+      "recordActions": [
+        {
+          "label": "View",
+          "name": "view",
+          "url": "/admin/users/{id}"
+        },
+        {
+          "color": "gray",
+          "label": "Edit",
+          "name": "edit",
+          "url": "/admin/users/{id}/edit"
+        },
+        {
+          "color": "danger",
+          "label": "Delete",
+          "modal": {
+            "description": "They lose access right away. Records they created stay.",
+            "heading": "Delete this user?",
+            "submitColor": "danger",
+            "submitLabel": "Delete"
+          },
+          "name": "delete",
+          "requiresConfirmation": true
+        }
+      ],
+      "recordUrl": "/admin/users/{id}",
+      "searchPlaceholder": "Search name or email",
+      "searchable": true
+    },
+    "widgets": [
+      {
+        "color": "primary",
+        "description": "Can sign in or are invited",
+        "icon": "users",
+        "label": "Total users",
+        "type": "stat",
+        "value": "10"
+      },
+      {
+        "color": "success",
+        "description": "Signed in at least once",
+        "icon": "activity",
+        "label": "Active",
+        "type": "stat",
+        "value": "7"
+      },
+      {
+        "color": "warning",
+        "description": "Waiting to accept",
+        "icon": "mail",
+        "label": "Invited",
+        "type": "stat",
+        "value": "2"
+      },
+      {
+        "color": "danger",
+        "description": "Can’t sign in until reactivated",
+        "icon": "ban",
+        "label": "Suspended",
+        "type": "stat",
+        "value": "1"
+      }
+    ]
+  },
+  "url": "/admin/users"
+}

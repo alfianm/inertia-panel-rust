@@ -1,0 +1,298 @@
+{
+  "component": "admin/resources/view",
+  "props": {
+    "infolist": {
+      "columns": 3,
+      "sections": [
+        {
+          "align": "center",
+          "columnSpan": 1,
+          "columns": 2,
+          "entries": [
+            {
+              "columnSpan": "full",
+              "label": "Name",
+              "name": "name",
+              "type": "avatar"
+            },
+            {
+              "columnSpan": "full",
+              "hiddenLabel": true,
+              "label": "Name",
+              "name": "name",
+              "size": "lg",
+              "type": "text"
+            },
+            {
+              "colors": {
+                "Admin": "primary",
+                "Editor": "info",
+                "Viewer": "gray"
+              },
+              "columnSpan": "full",
+              "hiddenLabel": true,
+              "label": "Role",
+              "name": "role",
+              "type": "badge"
+            },
+            {
+              "color": "primary",
+              "icon": "login",
+              "label": "Sign-ins, 30 days",
+              "name": "signins",
+              "type": "stat"
+            },
+            {
+              "color": "info",
+              "icon": "pencil",
+              "label": "Records edited",
+              "name": "edits",
+              "type": "stat"
+            }
+          ]
+        },
+        {
+          "columnSpan": 2,
+          "columns": 2,
+          "entries": [
+            {
+              "label": "Email",
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "label": "Phone",
+              "name": "phone",
+              "placeholder": "Not added",
+              "type": "text"
+            },
+            {
+              "colors": {
+                "Active": "success",
+                "Invited": "warning",
+                "Suspended": "danger"
+              },
+              "label": "Status",
+              "name": "status",
+              "type": "badge"
+            },
+            {
+              "falseLabel": "Not verified",
+              "label": "Email",
+              "name": "verified",
+              "trueLabel": "Verified",
+              "type": "boolean"
+            },
+            {
+              "label": "Time zone",
+              "name": "timezone",
+              "type": "text"
+            },
+            {
+              "label": "Joined",
+              "name": "joined",
+              "type": "text"
+            },
+            {
+              "columnSpan": "full",
+              "label": "Skills",
+              "name": "skills",
+              "type": "tags"
+            },
+            {
+              "columnSpan": "full",
+              "label": "Bio",
+              "name": "bio",
+              "placeholder": "No bio yet",
+              "type": "text"
+            }
+          ],
+          "heading": "Details"
+        },
+        {
+          "columnSpan": 1,
+          "columns": 1,
+          "description": "What the Admin role allows",
+          "entries": [
+            {
+              "colors": {
+                "Can edit": "primary",
+                "Full access": "success",
+                "No access": "gray",
+                "View only": "info"
+              },
+              "hiddenLabel": true,
+              "keyLabel": "Area",
+              "label": "Access",
+              "name": "access",
+              "type": "keyValue",
+              "valueLabel": "Access"
+            }
+          ],
+          "heading": "Access"
+        },
+        {
+          "columnSpan": 2,
+          "columns": 1,
+          "entries": [
+            {
+              "hiddenLabel": true,
+              "label": "Activity",
+              "name": "activity",
+              "type": "repeatable"
+            }
+          ],
+          "heading": "Recent activity"
+        }
+      ]
+    },
+    "page": {
+      "breadcrumbs": [
+        {
+          "label": "Users",
+          "url": "/admin/users"
+        },
+        {
+          "label": "Rina Wulandari"
+        }
+      ],
+      "headerActions": [
+        {
+          "color": "primary",
+          "icon": "pencil",
+          "label": "Edit",
+          "name": "edit",
+          "url": "/admin/users/1/edit"
+        },
+        {
+          "color": "warning",
+          "icon": "ban",
+          "label": "Suspend",
+          "method": "post",
+          "modal": {
+            "description": "They are signed out and can’t sign in until you reactivate them.",
+            "form": {
+              "sections": [
+                {
+                  "fields": [
+                    {
+                      "label": "Reason",
+                      "name": "reason",
+                      "options": [
+                        {
+                          "label": "Policy violation",
+                          "value": "Policy violation"
+                        },
+                        {
+                          "label": "Requested by the user",
+                          "value": "Requested by the user"
+                        },
+                        {
+                          "label": "Unpaid invoice",
+                          "value": "Unpaid invoice"
+                        }
+                      ],
+                      "required": true,
+                      "type": "select"
+                    }
+                  ]
+                }
+              ]
+            },
+            "heading": "Suspend Rina Wulandari?",
+            "submitColor": "warning",
+            "submitLabel": "Suspend"
+          },
+          "name": "suspend",
+          "url": "/admin/users/1/suspend"
+        },
+        {
+          "color": "danger",
+          "icon": "trash",
+          "label": "Delete",
+          "method": "delete",
+          "modal": {
+            "description": "They lose access right away. Records they created stay.",
+            "heading": "Delete this user?",
+            "submitColor": "danger",
+            "submitLabel": "Delete"
+          },
+          "name": "delete",
+          "requiresConfirmation": true,
+          "url": "/admin/users/1"
+        }
+      ],
+      "subtitle": "rina@contoh.id",
+      "title": "Rina Wulandari"
+    },
+    "record": {
+      "access": [
+        {
+          "key": "Dashboards",
+          "value": "Full access"
+        },
+        {
+          "key": "Users",
+          "value": "Full access"
+        },
+        {
+          "key": "Invoices",
+          "value": "Full access"
+        },
+        {
+          "key": "Settings",
+          "value": "Full access"
+        }
+      ],
+      "activity": [
+        {
+          "color": "primary",
+          "description": "Junior Web Developer",
+          "meta": "Today, 10:24",
+          "title": "Published a job posting"
+        },
+        {
+          "color": "info",
+          "description": "INV-0412 for PT Contoh Teknologi",
+          "meta": "Yesterday, 16:05",
+          "title": "Edited an invoice"
+        },
+        {
+          "color": "success",
+          "description": "Chrome on Windows, Jakarta",
+          "meta": "28 Nov, 08:58",
+          "title": "Signed in"
+        }
+      ],
+      "bio": "Runs the support team and the weekly reports.",
+      "edits": "1,204",
+      "email": "rina@contoh.id",
+      "id": 1,
+      "joined": "11 Feb 2025",
+      "name": "Rina Wulandari",
+      "phone": "",
+      "role": "Admin",
+      "signins": "86",
+      "skills": [
+        "Customer support",
+        "Reporting"
+      ],
+      "status": "Active",
+      "timezone": "Asia/Jakarta",
+      "verified": true
+    },
+    "resource": {
+      "label": "User",
+      "name": "users",
+      "pluralLabel": "Users",
+      "urls": {
+        "actions": "/admin/users/actions",
+        "create": "/admin/users/create",
+        "edit": "/admin/users/{id}/edit",
+        "index": "/admin/users",
+        "view": "/admin/users/{id}"
+      }
+    }
+  },
+  "url": "/admin/users/1"
+}

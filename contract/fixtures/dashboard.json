@@ -1,0 +1,178 @@
+{
+  "component": "admin/dashboard",
+  "props": {
+    "page": {
+      "title": "Dashboard"
+    },
+    "widgets": [
+      {
+        "icon": "users",
+        "label": "Total users",
+        "type": "stat",
+        "value": "10"
+      },
+      {
+        "icon": "activity",
+        "label": "Active",
+        "type": "stat",
+        "value": "7"
+      },
+      {
+        "heading": "Needs a look",
+        "items": [
+          {
+            "color": "danger",
+            "count": 1,
+            "filter": "status",
+            "label": "Suspended",
+            "resource": "Users",
+            "url": "/admin/users?filters[status]=Suspended",
+            "value": "Suspended"
+          }
+        ],
+        "type": "attention"
+      },
+      {
+        "chart": "bar",
+        "datasets": [
+          {
+            "color": "primary",
+            "data": [
+              12,
+              19,
+              8,
+              15,
+              22,
+              4,
+              6
+            ],
+            "label": "Sign-ins"
+          },
+          {
+            "color": "danger",
+            "data": [
+              1,
+              0,
+              2,
+              0,
+              3,
+              0,
+              0
+            ],
+            "label": "Failed"
+          }
+        ],
+        "description": "This week",
+        "heading": "Sign-ins",
+        "labels": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri",
+          "Sat",
+          "Sun"
+        ],
+        "type": "chart"
+      },
+      {
+        "chart": "line",
+        "datasets": [
+          {
+            "data": [
+              1250000.5,
+              980000.0,
+              1430000.0,
+              1610000.0,
+              1520000.0,
+              1890000.0
+            ],
+            "label": "Revenue"
+          }
+        ],
+        "format": {
+          "currency": "IDR",
+          "decimals": 0,
+          "type": "money"
+        },
+        "heading": "Revenue",
+        "labels": [
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "type": "chart"
+      },
+      {
+        "actions": [
+          {
+            "color": "gray",
+            "label": "All users",
+            "name": "all",
+            "url": "/admin/users"
+          }
+        ],
+        "columnSpan": "full",
+        "columns": [
+          {
+            "label": "Photo",
+            "name": "avatar",
+            "type": "image"
+          },
+          {
+            "label": "Name",
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "colors": {
+              "Admin": "primary"
+            },
+            "label": "Role",
+            "name": "role",
+            "type": "badge"
+          },
+          {
+            "format": {
+              "type": "date"
+            },
+            "label": "Joined",
+            "name": "joined",
+            "type": "text"
+          }
+        ],
+        "emptyText": "No users yet",
+        "heading": "Newest users",
+        "recordUrl": "/admin/users/{id}",
+        "rows": [
+          {
+            "avatar": "/storage/avatars/3.jpg",
+            "id": 3,
+            "joined": "2026-12-02",
+            "name": "Maya Putri",
+            "role": "Viewer"
+          },
+          {
+            "avatar": "/storage/avatars/9.jpg",
+            "id": 9,
+            "joined": "2026-12-01",
+            "name": "Fitri Handayani",
+            "role": "Viewer"
+          },
+          {
+            "avatar": "/storage/avatars/7.jpg",
+            "id": 7,
+            "joined": "2026-11-30",
+            "name": "Laras Anggraini",
+            "role": "Viewer"
+          }
+        ],
+        "type": "table"
+      }
+    ]
+  },
+  "url": "/admin"
+}

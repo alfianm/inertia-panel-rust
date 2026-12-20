@@ -1,0 +1,1513 @@
+{
+  "$defs": {
+    "Action": {
+      "additionalProperties": false,
+      "description": "A button the user can press: in the page header, on a table row, or for selected rows.\n\n* With `url` and no `method` (or `Method::Get`) it opens that page. `{id}` is replaced\n  with the record id on table rows.\n* With `url` and another method it sends the modal form data there.\n* Without `url` the template posts `{ ids, data }` to `resource.urls.actions`.\n* With `requires_confirmation` or a `modal`, the template asks first.\n* With `download`, `url` answers with a file: the template opens `url?ids=1,2` as a plain\n  browser request.",
+      "properties": {
+        "color": {
+          "$ref": "#/$defs/Color"
+        },
+        "download": {
+          "type": "boolean"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "method": {
+          "$ref": "#/$defs/Method"
+        },
+        "modal": {
+          "$ref": "#/$defs/Modal"
+        },
+        "name": {
+          "type": "string"
+        },
+        "requiresConfirmation": {
+          "type": "boolean"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "label"
+      ],
+      "type": "object"
+    },
+    "Align": {
+      "description": "Horizontal alignment for a column or an infolist section.",
+      "enum": [
+        "start",
+        "center",
+        "end"
+      ],
+      "type": "string"
+    },
+    "AttentionEntry": {
+      "additionalProperties": false,
+      "description": "One line of the dashboard's \"Needs a look\" card: an attention item and the filtered list it opens.",
+      "properties": {
+        "color": {
+          "$ref": "#/$defs/Color"
+        },
+        "count": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "filter": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "resource": {
+          "description": "The resource's plural label, such as \"Produk\".",
+          "type": "string"
+        },
+        "url": {
+          "description": "The resource's list with the filter applied, such as `/admin/products?filters[stok]=habis`.",
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "resource",
+        "url",
+        "filter",
+        "value",
+        "label",
+        "count",
+        "color"
+      ],
+      "type": "object"
+    },
+    "AttentionItem": {
+      "additionalProperties": false,
+      "description": "One chip in the \"Needs a look\" row: a marked filter option and how many records match it.",
+      "properties": {
+        "color": {
+          "$ref": "#/$defs/Color"
+        },
+        "count": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "filter": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "filter",
+        "value",
+        "label",
+        "count",
+        "color"
+      ],
+      "type": "object"
+    },
+    "AttentionWidget": {
+      "additionalProperties": false,
+      "description": "\"Needs a look\" on the dashboard: the attention items of every resource in one card. An empty list shows\n\"All clear\". Stats next to it share its row.",
+      "properties": {
+        "heading": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/AttentionEntry"
+          },
+          "type": "array"
+        },
+        "type": {
+          "const": "attention",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "heading",
+        "items"
+      ],
+      "type": "object"
+    },
+    "Brand": {
+      "additionalProperties": false,
+      "properties": {
+        "logo": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "Breadcrumb": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
+    },
+    "ChartType": {
+      "enum": [
+        "bar",
+        "line"
+      ],
+      "type": "string"
+    },
+    "ChartWidget": {
+      "additionalProperties": false,
+      "description": "A bar or line chart on the dashboard: one or more series over the same labels.",
+      "properties": {
+        "chart": {
+          "$ref": "#/$defs/ChartType"
+        },
+        "columnSpan": {
+          "$ref": "#/$defs/Span"
+        },
+        "datasets": {
+          "items": {
+            "$ref": "#/$defs/Dataset"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "format": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Format"
+            }
+          ],
+          "description": "How the values are written on the axis and in the tooltips."
+        },
+        "heading": {
+          "type": "string"
+        },
+        "labels": {
+          "description": "One per point, such as the days of the week.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "type": {
+          "const": "chart",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "heading",
+        "chart",
+        "labels",
+        "datasets"
+      ],
+      "type": "object"
+    },
+    "Color": {
+      "description": "Colors the template knows. Each maps to a soft background and a strong text tone.",
+      "enum": [
+        "primary",
+        "gray",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "type": "string"
+    },
+    "Column": {
+      "additionalProperties": false,
+      "description": "One table column. `name` is the key read from each row in `records.data`.",
+      "properties": {
+        "align": {
+          "$ref": "#/$defs/Align"
+        },
+        "avatar": {
+          "type": "boolean"
+        },
+        "colors": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Color"
+          },
+          "type": "object"
+        },
+        "description": {
+          "description": "Row key shown in smaller text under the value.",
+          "type": "string"
+        },
+        "extra": {
+          "additionalProperties": true,
+          "description": "Settings for a custom component, read from `column.extra`.",
+          "type": "object"
+        },
+        "fallbackColor": {
+          "description": "For an image column: the row key of a color that fills the thumbnail when there's no image.",
+          "type": "string"
+        },
+        "format": {
+          "$ref": "#/$defs/Format"
+        },
+        "hiddenByDefault": {
+          "type": "boolean"
+        },
+        "label": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "sortable": {
+          "type": "boolean"
+        },
+        "toggleable": {
+          "type": "boolean"
+        },
+        "type": {
+          "$ref": "#/$defs/ColumnType"
+        },
+        "updateUrl": {
+          "description": "For toggle columns: `PATCH` endpoint, `{id}` replaced per row. Body: `{ \"<name>\": bool }`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "label",
+        "type"
+      ],
+      "type": "object"
+    },
+    "ColumnType": {
+      "anyOf": [
+        {
+          "enum": [
+            "text",
+            "badge",
+            "boolean",
+            "toggle"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "image",
+          "description": "A thumbnail of the image at the URL in the row.",
+          "type": "string"
+        },
+        {
+          "description": "A type rendered by a component the app registered in React (`registerField`, `registerColumn`, `registerEntry`).",
+          "type": "string"
+        }
+      ]
+    },
+    "DashboardPage": {
+      "additionalProperties": false,
+      "description": "Props for `admin/dashboard`: the panel's home page, its title and then the widgets.",
+      "properties": {
+        "page": {
+          "$ref": "#/$defs/PageMeta"
+        },
+        "widgets": {
+          "items": {
+            "$ref": "#/$defs/DashboardWidget"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "page"
+      ],
+      "type": "object"
+    },
+    "DashboardWidget": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Widget"
+        },
+        {
+          "$ref": "#/$defs/ChartWidget"
+        },
+        {
+          "$ref": "#/$defs/TableWidget"
+        },
+        {
+          "$ref": "#/$defs/AttentionWidget"
+        }
+      ],
+      "description": "One widget on `admin/dashboard`. Stats next to each other share a row."
+    },
+    "Dataset": {
+      "additionalProperties": false,
+      "description": "One series of a chart, with a value for each label.",
+      "properties": {
+        "color": {
+          "$ref": "#/$defs/Color"
+        },
+        "data": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "data"
+      ],
+      "type": "object"
+    },
+    "DateStyle": {
+      "description": "How long a date is written: `short` (05/12/26), `medium` (5 Des 2026, the default), `long` (5 Desember 2026).",
+      "enum": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "type": "string"
+    },
+    "Direction": {
+      "enum": [
+        "asc",
+        "desc"
+      ],
+      "type": "string"
+    },
+    "EmptyState": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "heading": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "heading"
+      ],
+      "type": "object"
+    },
+    "Entry": {
+      "additionalProperties": false,
+      "description": "One value on the view page. `name` is the key read from `record`.\n\n* `KeyValue` reads an array of `{ \"key\", \"value\" }`.\n* `Repeatable` reads an array of `{ \"title\", \"description\", \"meta\", \"color\" }`.",
+      "properties": {
+        "color": {
+          "$ref": "#/$defs/Color"
+        },
+        "colors": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Color"
+          },
+          "type": "object"
+        },
+        "columnSpan": {
+          "$ref": "#/$defs/Span"
+        },
+        "extra": {
+          "additionalProperties": true,
+          "description": "Settings for a custom component, read from `entry.extra`.",
+          "type": "object"
+        },
+        "fallbackColor": {
+          "description": "For an image entry: the record key of a color shown above the placeholder when there's no image.",
+          "type": "string"
+        },
+        "falseLabel": {
+          "type": "string"
+        },
+        "format": {
+          "$ref": "#/$defs/Format"
+        },
+        "hiddenLabel": {
+          "type": "boolean"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "keyLabel": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "size": {
+          "enum": [
+            "lg"
+          ],
+          "type": "string"
+        },
+        "trueLabel": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/EntryType"
+        },
+        "valueLabel": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "label",
+        "type"
+      ],
+      "type": "object"
+    },
+    "EntryType": {
+      "anyOf": [
+        {
+          "enum": [
+            "text",
+            "badge",
+            "boolean",
+            "tags",
+            "avatar",
+            "stat",
+            "keyValue",
+            "repeatable"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "image",
+          "description": "The image at the URL in the record, or a gallery of the images when it holds a list.",
+          "type": "string"
+        },
+        {
+          "const": "files",
+          "description": "Links to the files at the URL, or the list of URLs, in the record.",
+          "type": "string"
+        },
+        {
+          "description": "A type rendered by a component the app registered in React (`registerField`, `registerColumn`, `registerEntry`).",
+          "type": "string"
+        }
+      ]
+    },
+    "Field": {
+      "additionalProperties": false,
+      "description": "One input. `name` is the key in `values` and in the submitted data.",
+      "properties": {
+        "accept": {
+          "type": "string"
+        },
+        "columnSpan": {
+          "$ref": "#/$defs/Span"
+        },
+        "extra": {
+          "additionalProperties": true,
+          "description": "Settings for a custom component, read from `field.extra`.",
+          "type": "object"
+        },
+        "helperText": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "maxFiles": {
+          "description": "File fields: how many files the field holds at most.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "maxLength": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "maxSize": {
+          "description": "File fields: the largest file, in kilobytes.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "multiple": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/$defs/SelectOption"
+          },
+          "type": "array"
+        },
+        "optionsUrl": {
+          "description": "Selects: where the options come from instead of `options`, for lists too long to send with\nthe form. `GET {url}?search=kopi` answers with the matching options as\n`[{ \"value\", \"label\" }]`, and `GET {url}?value=3` with the option of the current value.",
+          "type": "string"
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "rows": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "searchable": {
+          "description": "Selects: a text box filters the options as the user types.",
+          "type": "boolean"
+        },
+        "type": {
+          "$ref": "#/$defs/FieldType"
+        }
+      },
+      "required": [
+        "name",
+        "label",
+        "type"
+      ],
+      "type": "object"
+    },
+    "FieldType": {
+      "anyOf": [
+        {
+          "enum": [
+            "text",
+            "email",
+            "password",
+            "tel",
+            "number",
+            "date",
+            "select",
+            "radio",
+            "toggle",
+            "checkboxList",
+            "textarea",
+            "tags",
+            "file"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A type rendered by a component the app registered in React (`registerField`, `registerColumn`, `registerEntry`).",
+          "type": "string"
+        }
+      ]
+    },
+    "Filter": {
+      "additionalProperties": false,
+      "description": "A table filter. The chosen value arrives as `filters[<name>]` in the query string.",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/$defs/SelectOption"
+          },
+          "type": "array"
+        },
+        "type": {
+          "const": "select",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "label",
+        "type",
+        "options"
+      ],
+      "type": "object"
+    },
+    "Flash": {
+      "additionalProperties": false,
+      "description": "Shared prop `flash`: a one-time notification shown as a toast.",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/FlashType"
+        }
+      },
+      "required": [
+        "type",
+        "title"
+      ],
+      "type": "object"
+    },
+    "FlashType": {
+      "enum": [
+        "success",
+        "info",
+        "warning",
+        "danger"
+      ],
+      "type": "string"
+    },
+    "Form": {
+      "additionalProperties": false,
+      "description": "A form: on `admin/resources/create` and `edit`, or inside an action modal.",
+      "properties": {
+        "action": {
+          "description": "Where the form is sent. Not needed inside a modal.",
+          "type": "string"
+        },
+        "cancelLabel": {
+          "type": "string"
+        },
+        "cancelUrl": {
+          "type": "string"
+        },
+        "columns": {
+          "description": "Grid columns for the sections. Sections span some of them.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "method": {
+          "$ref": "#/$defs/Method"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/$defs/Section"
+          },
+          "type": "array"
+        },
+        "submitLabel": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sections"
+      ],
+      "type": "object"
+    },
+    "FormPage": {
+      "additionalProperties": false,
+      "description": "Props for `admin/resources/create` and `admin/resources/edit`.\nValidation errors travel separately, in Inertia's shared `errors` prop.",
+      "properties": {
+        "form": {
+          "$ref": "#/$defs/Form"
+        },
+        "page": {
+          "$ref": "#/$defs/PageMeta"
+        },
+        "resource": {
+          "$ref": "#/$defs/Resource"
+        },
+        "values": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      "required": [
+        "resource",
+        "page",
+        "form",
+        "values"
+      ],
+      "type": "object"
+    },
+    "Format": {
+      "additionalProperties": false,
+      "description": "How a raw value is shown, written in the panel's locale by the browser.\n\nSend dates as ISO strings (`2026-12-05`, or a timestamp such as `2026-12-05T08:30:00Z`)\nand numbers as numbers, so sorting and filtering keep working on the real column.",
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "decimals": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "style": {
+          "$ref": "#/$defs/DateStyle"
+        },
+        "type": {
+          "$ref": "#/$defs/FormatType"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    "FormatType": {
+      "enum": [
+        "date",
+        "datetime",
+        "number",
+        "money",
+        "percent"
+      ],
+      "type": "string"
+    },
+    "IndexPage": {
+      "additionalProperties": false,
+      "description": "Props for `admin/resources/index`.",
+      "properties": {
+        "page": {
+          "$ref": "#/$defs/PageMeta"
+        },
+        "query": {
+          "$ref": "#/$defs/Query"
+        },
+        "records": {
+          "$ref": "#/$defs/Records"
+        },
+        "resource": {
+          "$ref": "#/$defs/Resource"
+        },
+        "table": {
+          "$ref": "#/$defs/Table"
+        },
+        "widgets": {
+          "items": {
+            "$ref": "#/$defs/Widget"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "resource",
+        "page",
+        "table",
+        "query",
+        "records"
+      ],
+      "type": "object"
+    },
+    "InfoSection": {
+      "additionalProperties": false,
+      "properties": {
+        "align": {
+          "$ref": "#/$defs/Align"
+        },
+        "columnSpan": {
+          "$ref": "#/$defs/Span"
+        },
+        "columns": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "description": {
+          "type": "string"
+        },
+        "entries": {
+          "items": {
+            "$ref": "#/$defs/Entry"
+          },
+          "type": "array"
+        },
+        "heading": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "entries"
+      ],
+      "type": "object"
+    },
+    "Infolist": {
+      "additionalProperties": false,
+      "description": "The read-only record layout on `admin/resources/view`.",
+      "properties": {
+        "columns": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/$defs/InfoSection"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "sections"
+      ],
+      "type": "object"
+    },
+    "LoginPage": {
+      "additionalProperties": false,
+      "description": "Props for `admin/auth/login`: a form in a card under the panel's brand, without the sidebar.\nThe brand comes from the shared `panel` prop, and errors from Inertia's shared `errors`.",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "form": {
+          "$ref": "#/$defs/Form"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "values": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      "required": [
+        "heading",
+        "form",
+        "values"
+      ],
+      "type": "object"
+    },
+    "MenuItem": {
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "$ref": "#/$defs/Color"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "method": {
+          "$ref": "#/$defs/Method"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "url"
+      ],
+      "type": "object"
+    },
+    "Method": {
+      "description": "HTTP method for an action or a form.",
+      "enum": [
+        "get",
+        "post",
+        "put",
+        "patch",
+        "delete"
+      ],
+      "type": "string"
+    },
+    "Modal": {
+      "additionalProperties": false,
+      "description": "The dialog an action opens before it runs.",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "form": {
+          "$ref": "#/$defs/Form"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "submitColor": {
+          "$ref": "#/$defs/Color"
+        },
+        "submitLabel": {
+          "type": "string"
+        },
+        "values": {
+          "additionalProperties": true,
+          "description": "The values the form starts with, by field name, such as each field's default.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "heading"
+      ],
+      "type": "object"
+    },
+    "NavGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/NavItem"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object"
+    },
+    "NavItem": {
+      "additionalProperties": false,
+      "properties": {
+        "active": {
+          "description": "Set this on the item for the current page.",
+          "type": "boolean"
+        },
+        "badge": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "url"
+      ],
+      "type": "object"
+    },
+    "PageInfo": {
+      "additionalProperties": false,
+      "description": "Pagination numbers for `records.meta`.",
+      "properties": {
+        "from": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "lastPage": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "page": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "perPage": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "to": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "total": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total",
+        "from",
+        "to",
+        "page",
+        "lastPage",
+        "perPage"
+      ],
+      "type": "object"
+    },
+    "PageMeta": {
+      "additionalProperties": false,
+      "description": "Title, breadcrumbs and header buttons of a page. Serialized as `page`.",
+      "properties": {
+        "breadcrumbs": {
+          "items": {
+            "$ref": "#/$defs/Breadcrumb"
+          },
+          "type": "array"
+        },
+        "headerActions": {
+          "items": {
+            "$ref": "#/$defs/Action"
+          },
+          "type": "array"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "type": "object"
+    },
+    "Panel": {
+      "additionalProperties": false,
+      "description": "Shared prop `panel`: brand, sidebar and account menu. Share it from your Inertia middleware.",
+      "properties": {
+        "brand": {
+          "$ref": "#/$defs/Brand"
+        },
+        "darkMode": {
+          "type": "boolean"
+        },
+        "locale": {
+          "description": "Language of the panel's own texts. React ships `en` (the default) and `id`.",
+          "type": "string"
+        },
+        "navigation": {
+          "items": {
+            "$ref": "#/$defs/NavGroup"
+          },
+          "type": "array"
+        },
+        "primaryColor": {
+          "description": "The accent of buttons, links and the active page, as a hex color such as `#1f3f73`.",
+          "type": "string"
+        },
+        "strings": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Single texts replaced by key, such as `table.search`.",
+          "type": "object"
+        },
+        "timezone": {
+          "description": "IANA time zone for timestamps shown with `Format::datetime()`, such as `Asia/Jakarta`.",
+          "type": "string"
+        },
+        "userMenu": {
+          "items": {
+            "$ref": "#/$defs/MenuItem"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "brand",
+        "navigation"
+      ],
+      "type": "object"
+    },
+    "Query": {
+      "additionalProperties": false,
+      "description": "Search, sort, filters and pagination of a table.\n\nThe template sends them as query string parameters:\n`?search=&sort=&direction=&page=&perPage=&filters[role]=`.",
+      "properties": {
+        "direction": {
+          "$ref": "#/$defs/Direction"
+        },
+        "filters": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "page": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "perPage": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "search": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "search",
+        "direction",
+        "filters",
+        "page",
+        "perPage"
+      ],
+      "type": "object"
+    },
+    "Records": {
+      "additionalProperties": false,
+      "description": "The rows of the current page plus pagination numbers.",
+      "properties": {
+        "data": {
+          "items": {
+            "$ref": "#/$defs/Row"
+          },
+          "type": "array"
+        },
+        "meta": {
+          "$ref": "#/$defs/PageInfo"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ],
+      "type": "object"
+    },
+    "Resource": {
+      "additionalProperties": false,
+      "description": "Names and URLs of the resource a page belongs to.",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "pluralLabel": {
+          "type": "string"
+        },
+        "urls": {
+          "$ref": "#/$defs/ResourceUrls"
+        }
+      },
+      "required": [
+        "name",
+        "label",
+        "pluralLabel",
+        "urls"
+      ],
+      "type": "object"
+    },
+    "ResourceUrls": {
+      "additionalProperties": false,
+      "description": "`{id}` in `view` and `edit` is replaced by the template.",
+      "properties": {
+        "actions": {
+          "description": "Endpoint (POST) for actions without their own URL. Body: `{ \"action\": \"delete\", \"ids\": [..], \"data\": {..} }`.",
+          "type": "string"
+        },
+        "create": {
+          "type": "string"
+        },
+        "edit": {
+          "type": "string"
+        },
+        "index": {
+          "type": "string"
+        },
+        "view": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "index"
+      ],
+      "type": "object"
+    },
+    "Row": {
+      "additionalProperties": true,
+      "properties": {
+        "_actions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "_title": {
+          "type": "string"
+        },
+        "_tone": {
+          "$ref": "#/$defs/Color"
+        },
+        "id": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "Section": {
+      "additionalProperties": false,
+      "properties": {
+        "columnSpan": {
+          "$ref": "#/$defs/Span"
+        },
+        "columns": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "description": {
+          "type": "string"
+        },
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/Field"
+          },
+          "type": "array"
+        },
+        "heading": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "fields"
+      ],
+      "type": "object"
+    },
+    "SelectOption": {
+      "additionalProperties": false,
+      "description": "One choice in a select, radio, checkbox list or filter.",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "label"
+      ],
+      "type": "object"
+    },
+    "Span": {
+      "anyOf": [
+        {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "const": "full"
+        }
+      ]
+    },
+    "Table": {
+      "additionalProperties": false,
+      "description": "The list on `admin/resources/index`.",
+      "properties": {
+        "attention": {
+          "description": "\"Needs a look\": how many records sit under each filter option marked with [`Filter::attention`].",
+          "items": {
+            "$ref": "#/$defs/AttentionItem"
+          },
+          "type": "array"
+        },
+        "bulkActions": {
+          "items": {
+            "$ref": "#/$defs/Action"
+          },
+          "type": "array"
+        },
+        "columns": {
+          "items": {
+            "$ref": "#/$defs/Column"
+          },
+          "type": "array"
+        },
+        "emptyState": {
+          "$ref": "#/$defs/EmptyState"
+        },
+        "filters": {
+          "items": {
+            "$ref": "#/$defs/Filter"
+          },
+          "type": "array"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "perPageOptions": {
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "recordActions": {
+          "items": {
+            "$ref": "#/$defs/Action"
+          },
+          "type": "array"
+        },
+        "recordUrl": {
+          "description": "Page opened when the first column is clicked. `{id}` is replaced per row.",
+          "type": "string"
+        },
+        "searchPlaceholder": {
+          "type": "string"
+        },
+        "searchable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "columns"
+      ],
+      "type": "object"
+    },
+    "TableWidget": {
+      "additionalProperties": false,
+      "description": "A short list of records on the dashboard, such as the latest orders. Not paginated.",
+      "properties": {
+        "actions": {
+          "description": "Buttons beside the heading, such as a link to the full list.",
+          "items": {
+            "$ref": "#/$defs/Action"
+          },
+          "type": "array"
+        },
+        "columnSpan": {
+          "$ref": "#/$defs/Span"
+        },
+        "columns": {
+          "items": {
+            "$ref": "#/$defs/Column"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "emptyText": {
+          "description": "Shown instead of the table when there are no rows.",
+          "type": "string"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "recordUrl": {
+          "description": "Page opened from a row. `{id}` is replaced per row.",
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/Row"
+          },
+          "type": "array"
+        },
+        "type": {
+          "const": "table",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "heading",
+        "columns",
+        "rows"
+      ],
+      "type": "object"
+    },
+    "ViewPage": {
+      "additionalProperties": false,
+      "description": "Props for `admin/resources/view`.",
+      "properties": {
+        "infolist": {
+          "$ref": "#/$defs/Infolist"
+        },
+        "page": {
+          "$ref": "#/$defs/PageMeta"
+        },
+        "record": {
+          "$ref": "#/$defs/Row"
+        },
+        "resource": {
+          "$ref": "#/$defs/Resource"
+        }
+      },
+      "required": [
+        "resource",
+        "page",
+        "infolist",
+        "record"
+      ],
+      "type": "object"
+    },
+    "Widget": {
+      "additionalProperties": false,
+      "description": "A stat card shown above the table.",
+      "properties": {
+        "color": {
+          "$ref": "#/$defs/Color"
+        },
+        "description": {
+          "type": "string"
+        },
+        "format": {
+          "$ref": "#/$defs/Format"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "type": {
+          "const": "stat",
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "label",
+        "value"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

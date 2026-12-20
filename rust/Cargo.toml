@@ -1,0 +1,25 @@
+[package]
+name = "inertia-panel"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Schema builders for the Inertia Panel admin template: tables, forms, infolists and actions, rendered by the React pages of the inertia-panel npm package."
+license = "MIT"
+readme = "../README.md"
+keywords = ["inertia", "admin", "laravel", "panel", "crud"]
+
+[dependencies]
+serde = { version = "1.0.181", features = ["derive"] } # untagged enum variants
+serde_json = "1"
+schemars = { version = "1", optional = true }
+
+[features]
+# Makes contract/schema.json from these types (see tests/schema.rs).
+schema = ["dep:schemars"]
+
+[dev-dependencies]
+jsonschema = { version = "0.65", default-features = false }
+
+[[test]]
+name = "schema"
+required-features = ["schema"]

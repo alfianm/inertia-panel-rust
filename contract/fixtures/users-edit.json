@@ -1,0 +1,235 @@
+{
+  "component": "admin/resources/edit",
+  "props": {
+    "form": {
+      "action": "/admin/users/1",
+      "cancelLabel": "Cancel",
+      "cancelUrl": "/admin/users/1",
+      "columns": 3,
+      "method": "put",
+      "sections": [
+        {
+          "columnSpan": 2,
+          "columns": 2,
+          "description": "Who this is and how they sign in",
+          "fields": [
+            {
+              "label": "Full name",
+              "name": "name",
+              "required": true,
+              "type": "text"
+            },
+            {
+              "label": "Email",
+              "name": "email",
+              "required": true,
+              "type": "email"
+            },
+            {
+              "helperText": "Leave empty to keep the current password",
+              "label": "New password",
+              "name": "password",
+              "type": "password"
+            },
+            {
+              "label": "Phone",
+              "name": "phone",
+              "placeholder": "0812 3456 7890",
+              "type": "tel"
+            }
+          ],
+          "heading": "Account"
+        },
+        {
+          "columnSpan": 1,
+          "columns": 1,
+          "fields": [
+            {
+              "label": "Role",
+              "name": "role",
+              "options": [
+                {
+                  "description": "Everything, including billing and roles",
+                  "label": "Admin",
+                  "value": "Admin"
+                },
+                {
+                  "description": "Creates and edits records",
+                  "label": "Editor",
+                  "value": "Editor"
+                },
+                {
+                  "description": "Read-only access",
+                  "label": "Viewer",
+                  "value": "Viewer"
+                }
+              ],
+              "required": true,
+              "type": "select"
+            },
+            {
+              "label": "Status",
+              "name": "status",
+              "options": [
+                {
+                  "label": "Active",
+                  "value": "Active"
+                },
+                {
+                  "label": "Suspended",
+                  "value": "Suspended"
+                }
+              ],
+              "type": "radio"
+            },
+            {
+              "label": "Manager",
+              "name": "manager_id",
+              "optionsUrl": "/admin/users/options?field=manager_id",
+              "searchable": true,
+              "type": "select"
+            }
+          ],
+          "heading": "Access"
+        },
+        {
+          "columnSpan": 2,
+          "columns": 2,
+          "description": "Shown on their profile page",
+          "fields": [
+            {
+              "columnSpan": "full",
+              "label": "Bio",
+              "maxLength": 200,
+              "name": "bio",
+              "rows": 3,
+              "type": "textarea"
+            },
+            {
+              "label": "Skills",
+              "name": "skills",
+              "placeholder": "Type, then press Enter",
+              "type": "tags"
+            },
+            {
+              "label": "Time zone",
+              "name": "timezone",
+              "options": [
+                {
+                  "label": "Asia/Jakarta",
+                  "value": "Asia/Jakarta"
+                },
+                {
+                  "label": "Asia/Makassar",
+                  "value": "Asia/Makassar"
+                },
+                {
+                  "label": "Asia/Jayapura",
+                  "value": "Asia/Jayapura"
+                }
+              ],
+              "type": "select"
+            }
+          ],
+          "heading": "Profile"
+        },
+        {
+          "columnSpan": 1,
+          "columns": 1,
+          "fields": [
+            {
+              "accept": "image/png, image/jpeg",
+              "helperText": "PNG or JPG, up to 2 MB",
+              "label": "Avatar",
+              "name": "avatar",
+              "type": "file"
+            },
+            {
+              "accept": "application/pdf",
+              "label": "Documents",
+              "maxFiles": 5,
+              "maxSize": 5120,
+              "multiple": true,
+              "name": "documents",
+              "type": "file"
+            }
+          ],
+          "heading": "Photo"
+        }
+      ],
+      "submitLabel": "Save changes"
+    },
+    "page": {
+      "breadcrumbs": [
+        {
+          "label": "Users",
+          "url": "/admin/users"
+        },
+        {
+          "label": "Rina Wulandari",
+          "url": "/admin/users/1"
+        },
+        {
+          "label": "Edit"
+        }
+      ],
+      "headerActions": [
+        {
+          "color": "gray",
+          "icon": "eye",
+          "label": "View",
+          "name": "view",
+          "url": "/admin/users/1"
+        },
+        {
+          "color": "danger",
+          "icon": "trash",
+          "label": "Delete",
+          "method": "delete",
+          "modal": {
+            "description": "They lose access right away. Records they created stay.",
+            "heading": "Delete this user?",
+            "submitColor": "danger",
+            "submitLabel": "Delete"
+          },
+          "name": "delete",
+          "requiresConfirmation": true,
+          "url": "/admin/users/1"
+        }
+      ],
+      "subtitle": "rina@contoh.id",
+      "title": "Edit Rina Wulandari"
+    },
+    "resource": {
+      "label": "User",
+      "name": "users",
+      "pluralLabel": "Users",
+      "urls": {
+        "actions": "/admin/users/actions",
+        "create": "/admin/users/create",
+        "edit": "/admin/users/{id}/edit",
+        "index": "/admin/users",
+        "view": "/admin/users/{id}"
+      }
+    },
+    "values": {
+      "bio": "Runs the support team and the weekly reports.",
+      "documents": [
+        "/storage/users/1/contract.pdf"
+      ],
+      "email": "rina@contoh.id",
+      "manager_id": 6,
+      "name": "Rina Wulandari",
+      "password": "",
+      "phone": "",
+      "role": "Admin",
+      "skills": [
+        "Customer support",
+        "Reporting"
+      ],
+      "status": "Active",
+      "timezone": "Asia/Jakarta"
+    }
+  },
+  "url": "/admin/users/1/edit"
+}

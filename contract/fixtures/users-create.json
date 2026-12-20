@@ -1,0 +1,210 @@
+{
+  "component": "admin/resources/create",
+  "props": {
+    "form": {
+      "action": "/admin/users",
+      "cancelLabel": "Cancel",
+      "cancelUrl": "/admin/users",
+      "columns": 3,
+      "method": "post",
+      "sections": [
+        {
+          "columnSpan": 2,
+          "columns": 2,
+          "description": "Who this is and how they sign in",
+          "fields": [
+            {
+              "label": "Full name",
+              "name": "name",
+              "required": true,
+              "type": "text"
+            },
+            {
+              "label": "Email",
+              "name": "email",
+              "required": true,
+              "type": "email"
+            },
+            {
+              "helperText": "At least 8 characters",
+              "label": "Password",
+              "name": "password",
+              "required": true,
+              "type": "password"
+            },
+            {
+              "label": "Phone",
+              "name": "phone",
+              "placeholder": "0812 3456 7890",
+              "type": "tel"
+            }
+          ],
+          "heading": "Account"
+        },
+        {
+          "columnSpan": 1,
+          "columns": 1,
+          "fields": [
+            {
+              "label": "Role",
+              "name": "role",
+              "options": [
+                {
+                  "description": "Everything, including billing and roles",
+                  "label": "Admin",
+                  "value": "Admin"
+                },
+                {
+                  "description": "Creates and edits records",
+                  "label": "Editor",
+                  "value": "Editor"
+                },
+                {
+                  "description": "Read-only access",
+                  "label": "Viewer",
+                  "value": "Viewer"
+                }
+              ],
+              "required": true,
+              "type": "select"
+            },
+            {
+              "label": "Status",
+              "name": "status",
+              "options": [
+                {
+                  "label": "Active",
+                  "value": "Active"
+                },
+                {
+                  "label": "Suspended",
+                  "value": "Suspended"
+                }
+              ],
+              "type": "radio"
+            },
+            {
+              "label": "Manager",
+              "name": "manager_id",
+              "optionsUrl": "/admin/users/options?field=manager_id",
+              "searchable": true,
+              "type": "select"
+            },
+            {
+              "helperText": "They get a link to set a password",
+              "label": "Send welcome email",
+              "name": "welcome",
+              "type": "toggle"
+            }
+          ],
+          "heading": "Access"
+        },
+        {
+          "columnSpan": 2,
+          "columns": 2,
+          "description": "Shown on their profile page",
+          "fields": [
+            {
+              "columnSpan": "full",
+              "label": "Bio",
+              "maxLength": 200,
+              "name": "bio",
+              "rows": 3,
+              "type": "textarea"
+            },
+            {
+              "label": "Skills",
+              "name": "skills",
+              "placeholder": "Type, then press Enter",
+              "type": "tags"
+            },
+            {
+              "label": "Time zone",
+              "name": "timezone",
+              "options": [
+                {
+                  "label": "Asia/Jakarta",
+                  "value": "Asia/Jakarta"
+                },
+                {
+                  "label": "Asia/Makassar",
+                  "value": "Asia/Makassar"
+                },
+                {
+                  "label": "Asia/Jayapura",
+                  "value": "Asia/Jayapura"
+                }
+              ],
+              "type": "select"
+            }
+          ],
+          "heading": "Profile"
+        },
+        {
+          "columnSpan": 1,
+          "columns": 1,
+          "fields": [
+            {
+              "accept": "image/png, image/jpeg",
+              "helperText": "PNG or JPG, up to 2 MB",
+              "label": "Avatar",
+              "name": "avatar",
+              "type": "file"
+            },
+            {
+              "accept": "application/pdf",
+              "label": "Documents",
+              "maxFiles": 5,
+              "maxSize": 5120,
+              "multiple": true,
+              "name": "documents",
+              "type": "file"
+            }
+          ],
+          "heading": "Photo"
+        }
+      ],
+      "submitLabel": "Create user"
+    },
+    "page": {
+      "breadcrumbs": [
+        {
+          "label": "Users",
+          "url": "/admin/users"
+        },
+        {
+          "label": "Create"
+        }
+      ],
+      "subtitle": "They can sign in once you save",
+      "title": "Create user"
+    },
+    "resource": {
+      "label": "User",
+      "name": "users",
+      "pluralLabel": "Users",
+      "urls": {
+        "actions": "/admin/users/actions",
+        "create": "/admin/users/create",
+        "edit": "/admin/users/{id}/edit",
+        "index": "/admin/users",
+        "view": "/admin/users/{id}"
+      }
+    },
+    "values": {
+      "bio": "",
+      "documents": [],
+      "email": "",
+      "manager_id": null,
+      "name": "",
+      "password": "",
+      "phone": "",
+      "role": "",
+      "skills": [],
+      "status": "Active",
+      "timezone": "Asia/Jakarta",
+      "welcome": true
+    }
+  },
+  "url": "/admin/users/create"
+}

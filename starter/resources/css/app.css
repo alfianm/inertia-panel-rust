@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+
+@source '../js';
+
+@source not '../../src';
+@source not '../../storage';
+@source not '../../target';
+
+/*
+ * The panel brings its own look (inertia-panel/style.css). To change it, override its tokens:
+ *
+ * .ip-root {
+ *     --ip-font: 'Inter', sans-serif;
+ *     --ip-radius-card: 8px;
+ *     --ip-row-y: 8px;
+ * }
+ */

@@ -1,0 +1,269 @@
+{
+  "component": "admin/resources/view",
+  "props": {
+    "infolist": {
+      "columns": 3,
+      "sections": [
+        {
+          "align": "center",
+          "columnSpan": 1,
+          "columns": 2,
+          "entries": [
+            {
+              "columnSpan": "full",
+              "label": "Name",
+              "name": "name",
+              "type": "avatar"
+            },
+            {
+              "columnSpan": "full",
+              "hiddenLabel": true,
+              "label": "Name",
+              "name": "name",
+              "size": "lg",
+              "type": "text"
+            },
+            {
+              "colors": {
+                "Admin": "primary",
+                "Editor": "info",
+                "Viewer": "gray"
+              },
+              "columnSpan": "full",
+              "hiddenLabel": true,
+              "label": "Role",
+              "name": "role",
+              "type": "badge"
+            },
+            {
+              "color": "primary",
+              "icon": "login",
+              "label": "Sign-ins, 30 days",
+              "name": "signins",
+              "type": "stat"
+            },
+            {
+              "color": "info",
+              "icon": "pencil",
+              "label": "Records edited",
+              "name": "edits",
+              "type": "stat"
+            }
+          ]
+        },
+        {
+          "columnSpan": 2,
+          "columns": 2,
+          "entries": [
+            {
+              "label": "Email",
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "label": "Phone",
+              "name": "phone",
+              "placeholder": "Not added",
+              "type": "text"
+            },
+            {
+              "colors": {
+                "Active": "success",
+                "Invited": "warning",
+                "Suspended": "danger"
+              },
+              "label": "Status",
+              "name": "status",
+              "type": "badge"
+            },
+            {
+              "falseLabel": "Not verified",
+              "label": "Email",
+              "name": "verified",
+              "trueLabel": "Verified",
+              "type": "boolean"
+            },
+            {
+              "label": "Time zone",
+              "name": "timezone",
+              "type": "text"
+            },
+            {
+              "label": "Joined",
+              "name": "joined",
+              "type": "text"
+            },
+            {
+              "columnSpan": "full",
+              "label": "Skills",
+              "name": "skills",
+              "type": "tags"
+            },
+            {
+              "columnSpan": "full",
+              "label": "Bio",
+              "name": "bio",
+              "placeholder": "No bio yet",
+              "type": "text"
+            }
+          ],
+          "heading": "Details"
+        },
+        {
+          "columnSpan": 1,
+          "columns": 1,
+          "description": "What the Editor role allows",
+          "entries": [
+            {
+              "colors": {
+                "Can edit": "primary",
+                "Full access": "success",
+                "No access": "gray",
+                "View only": "info"
+              },
+              "hiddenLabel": true,
+              "keyLabel": "Area",
+              "label": "Access",
+              "name": "access",
+              "type": "keyValue",
+              "valueLabel": "Access"
+            }
+          ],
+          "heading": "Access"
+        },
+        {
+          "columnSpan": 2,
+          "columns": 1,
+          "entries": [
+            {
+              "hiddenLabel": true,
+              "label": "Activity",
+              "name": "activity",
+              "type": "repeatable"
+            }
+          ],
+          "heading": "Recent activity"
+        }
+      ]
+    },
+    "page": {
+      "breadcrumbs": [
+        {
+          "label": "Users",
+          "url": "/admin/users"
+        },
+        {
+          "label": "Andi Pratama"
+        }
+      ],
+      "headerActions": [
+        {
+          "color": "primary",
+          "icon": "pencil",
+          "label": "Edit",
+          "name": "edit",
+          "url": "/admin/users/4/edit"
+        },
+        {
+          "color": "success",
+          "icon": "check",
+          "label": "Reactivate",
+          "method": "post",
+          "modal": {
+            "description": "They can sign in again right away.",
+            "heading": "Reactivate Andi Pratama?",
+            "submitLabel": "Reactivate"
+          },
+          "name": "reactivate",
+          "requiresConfirmation": true,
+          "url": "/admin/users/4/reactivate"
+        },
+        {
+          "color": "danger",
+          "icon": "trash",
+          "label": "Delete",
+          "method": "delete",
+          "modal": {
+            "description": "They lose access right away. Records they created stay.",
+            "heading": "Delete this user?",
+            "submitColor": "danger",
+            "submitLabel": "Delete"
+          },
+          "name": "delete",
+          "requiresConfirmation": true,
+          "url": "/admin/users/4"
+        }
+      ],
+      "subtitle": "andi@contoh.id",
+      "title": "Andi Pratama"
+    },
+    "record": {
+      "access": [
+        {
+          "key": "Dashboards",
+          "value": "View only"
+        },
+        {
+          "key": "Users",
+          "value": "View only"
+        },
+        {
+          "key": "Invoices",
+          "value": "Can edit"
+        },
+        {
+          "key": "Settings",
+          "value": "No access"
+        }
+      ],
+      "activity": [
+        {
+          "color": "primary",
+          "description": "Junior Web Developer",
+          "meta": "Today, 10:24",
+          "title": "Published a job posting"
+        },
+        {
+          "color": "info",
+          "description": "INV-0412 for PT Contoh Teknologi",
+          "meta": "Yesterday, 16:05",
+          "title": "Edited an invoice"
+        },
+        {
+          "color": "success",
+          "description": "Chrome on Windows, Jakarta",
+          "meta": "28 Nov, 08:58",
+          "title": "Signed in"
+        }
+      ],
+      "bio": "",
+      "edits": "145",
+      "email": "andi@contoh.id",
+      "id": 4,
+      "joined": "15 Jan 2026",
+      "name": "Andi Pratama",
+      "phone": "",
+      "role": "Editor",
+      "signins": "12",
+      "skills": [
+        "Data entry"
+      ],
+      "status": "Suspended",
+      "timezone": "Asia/Jakarta",
+      "verified": false
+    },
+    "resource": {
+      "label": "User",
+      "name": "users",
+      "pluralLabel": "Users",
+      "urls": {
+        "actions": "/admin/users/actions",
+        "create": "/admin/users/create",
+        "edit": "/admin/users/{id}/edit",
+        "index": "/admin/users",
+        "view": "/admin/users/{id}"
+      }
+    }
+  },
+  "url": "/admin/users/4"
+}
